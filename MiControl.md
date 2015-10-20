@@ -6,37 +6,48 @@ The MiControl library can be used by referencing the compiled _dll_ file or impo
 ##Connecting to a MiLight controller##
 Making a connection to a MiLigt controller is fairly easy by creating a new instance of the `MiController` class and supplying it with the IP-address of the MiLight WiFi controller.
 
+     // Create an instance of the MiController class for
+     // the controller connected to 192.168.0.123
      MiController controller = new MiController("192.168.0.123");
 
-##Sending commands to one or all groups of MiLight's##
+##Sending commands to MiLight light bulbs##
 After creating an instance of the `MiController` class, sending commands is simple and intuitive by calling the controller class and the desired method of switching/changing. Documentation in the code should give you ample information about usage of methods.
 
 Commands are built up according to the pattern `Command(group, options)`. For the group a value between 0 and 4 must be supplied. Value 1 to 4 are specific groups of lights, 0 targets all groups. 
 
 There are different methods for RGBW and White MiLight light bulbs. Commands should be sent with a minimum interval of 50ms, even better 75ms to prevent commands being sent to fast and consequently not performed by the controller. Some examples:
 
-**Switching all RGB lights linked to this controller 'on'.**
+**Switching all RGB lights linked to this controller 'on'**
 
 Sending a command is simple by calling the controller class and the desired method.
 
+    // Turn on all lights
     controller.RGBSwitchOn(0);
 
-**Switching RGB group 1 and 2 'on'.**
+**Switching RGB group 1 and 2 'on'**
 
 Programmatic execution of multiple commands should have an interval of at least 50ms to prevent commands being dropped by the controller.
 
+    // Turn on group 1 and wait 50ms before turning group 2 on
     controller.RGBSwitchOn(1);
     Thread.Sleep(50);
     controller.RGBSwitchOn(2);`
 
-**Changing the color of RGB group 3.**
+**Changing the color of RGB group 3**
 
 Setting the color of a MiLight RGBW light bulb can be done by specifying the group and a `System.Drawing.Color` to set it to.
 
+    // Set the color for group 3 to blue
     controller.RGBSetColor(3, Color.Blue);
 
 or
 
+    // Set the color for group 3 to blue
     controller.RGBSetColor(3, Color.FromArgb(0, 0, 255));
 
-***
+**Set the brightness for all RGB lights**
+
+The brightness of the bulbs can be set by providing a percentage (value between 0 and 100) for a specified group. The percentage is translated to one of nineteen steps. Sadly the brightness is not fluent.
+
+    // Set brightness for all lights (group 0) to 50%
+    controller.RGBSetBrightness(0, 50);
