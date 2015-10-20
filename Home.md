@@ -4,4 +4,4 @@ Welcome to the MiControl wiki! Here you will find information about using the Mi
 The user interface for directly controlling your MiLight WiFi enabled light bulbs.
 
 ###[[MiControl|MiControl]]###
-The library for writing your own applications to control MiLigt WiFi enabled light bulbs.
+The library for writing your own applications to control MiLight WiFi enabled light bulbs.
