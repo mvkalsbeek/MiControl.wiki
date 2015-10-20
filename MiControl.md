@@ -35,22 +35,22 @@ Programmatic execution of multiple commands should have an interval of at least 
 
 **Set the hue of RGB group 2**
 
-The color of a MiLight can be set by giving a hue (0 - 360 degrees) for a specific group
+The color of a MiLight can be set by giving a hue (0 - 360 degrees) for a specific group.
 
     // Set the color of group 2 to green
     controller.RGBSetHue(2, 120.0);
 
 **Changing the color of RGB group 3**
 
-Setting the color of a MiLight RGBW light bulb can be done by specifying the group and a `System.Drawing.Color` to set it to. This method will also change to white light if the color is very dark (makes a very dim white light) or extremely bright (bright white light). It also adjust the brightness of the light to match the given color.
+Setting the color of a MiLight RGBW light bulb can be done by passing the group and a `System.Drawing.Color` to set it to. This method will also change the bulb(s) to white light if the color is very dull (saturation below 15%) or very dark (brightness/value below 15%). It also adjust the brightness of the light to match the given color's intensity.
 
-    // Set the color for group 3 to blue
-    controller.RGBSetColor(3, Color.Blue);
+    // Set the color for group 3 to mint cream, very bright color
+    // with low saturation, will produce white light.
+    controller.RGBSetColor(3, Color.MintCream);
 
 or
 
-    // Set the color for group 3 to blue
-    controller.RGBSetColor(3, Color.FromArgb(0, 0, 255));
+    controller.RGBSetColor(3, Color.FromArgb(245, 255, 250));
 
 **Set the brightness for all RGB lights**
 
