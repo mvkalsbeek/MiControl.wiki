@@ -21,7 +21,7 @@ There are different methods for RGBW and White MiLight light bulbs. Commands sho
 
 Sending a command is simple by calling the controller class and the desired method.
 
-    // Turn on all lights
+    // Turn on all lights (group 0)
     controller.RGBSwitchOn(0);
 
 **Switching RGB group 1 and 2 'on'**
@@ -31,7 +31,7 @@ Programmatic execution of multiple commands should have an interval of at least 
     // Turn on group 1 and wait 50ms before turning group 2 on
     controller.RGBSwitchOn(1);
     Thread.Sleep(50);
-    controller.RGBSwitchOn(2);`
+    controller.RGBSwitchOn(2);
 
 **Changing the color of RGB group 3**
 
