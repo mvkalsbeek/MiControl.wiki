@@ -26,11 +26,20 @@ Sending a command is simple by calling the controller class and the desired meth
 
 **Switching RGB group 1 and 2 'on'**
 
-Programmatic execution of multiple commands should have an interval of at least 50ms to prevent commands being dropped by the controller.
+Programmatic execution of multiple commands has an interval of  50ms to prevent commands being dropped by the controller. This `Thread.Sleep(50)` statement is handled in the `MiController` class. When sending lots of commands, a `BackgroundWorker` or other form of multithreading/tasking is advised to prevent the main thread from halting and becoming unresponsive.
 
-    // Turn on group 1 and wait 50ms before turning group 2 on
+    // Turn on group 1 and 2 on
     controller.RGBSwitchOn(1);
-    Thread.Sleep(50);
+    controller.RGBSwitchOn(2);
+
+Alternatively, by setting the `ManualDelay` property of the `MiController` class, the 50ms delay is prevented and you can implement your own way of keeping some time between commands.
+
+    // Switch off the 50ms delay (switch to manual mode)
+    controller.ManualDelay = true;
+    
+    // Turn on group 1 and 2 on
+    controller.RGBSwitchOn(1);
+    Thread.Sleep(100);
     controller.RGBSwitchOn(2);
 
 **Set the hue of RGB group 2**
