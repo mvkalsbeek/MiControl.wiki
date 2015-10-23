@@ -13,7 +13,7 @@ The `MiController` is the main class of the MiControl library and allows you to 
 
 | Method | Parameter(s) | Description |
 |--------|--------------|-------------|
-| RGBSwitchOn | `int` group, optional `int` brightness | Switches one (1-4) or all (0) groups of RGBW light bulbs 'on'. Can optionally set the brightness (0% - 100%). |
+| RGBSwitchOn | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'on'. |
 | RGBSwitchOff | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'off'. |
 | RGBSwitchWhite | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs to white. |
 | RGBSetBrightness | `int` group, `int` percentage | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given percentage (0% - 100%) of brightness. Is translated to one of 19 steps of brightness. |
