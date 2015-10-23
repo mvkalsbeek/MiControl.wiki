@@ -6,14 +6,14 @@ The `MiController` is the main class of the MiControl library and allows you to 
 
 | Property    | Get | Set | Description |
 |-------------|-----|-----|-------------|
-| ManualDelay | X | X | Determines whether there should be an automatic 50ms delay between commands. Default is set to 'false'.|
+| AutoDelay | X | X | Determines whether there should be an automatic 50ms delay between commands. Default is set to 'true'.|
 | IP | X | | Returns the IP address of the MiLight WiFi controller.
 
 ## Methods
 
 | Method | Parameter(s) | Description |
 |--------|--------------|-------------|
-| RGBSwitchOn | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'on'. |
+| RGBSwitchOn | `int` group, optional `int` brightness | Switches one (1-4) or all (0) groups of RGBW light bulbs 'on'. Can optionally set the brightness (0% - 100%). |
 | RGBSwitchOff | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'off'. |
 | RGBSwitchWhite | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs to white. |
 | RGBSetBrightness | `int` group, `int` percentage | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given percentage (0% - 100%) of brightness. Is translated to one of 19 steps of brightness. |
