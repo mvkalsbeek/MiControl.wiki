@@ -18,7 +18,7 @@ The `MiController` is the main class of the MiControl library and allows you to 
 | RGBSwitchWhite | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs to white. |
 | RGBSetBrightness | `int` group, `int` percentage | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given percentage (0% - 100%) of brightness. Is translated to one of 19 steps of brightness. |
 | RGBSetHue | `int` group, `float` hue | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given Hue (0.0 - 360.0 degrees). |
-| RGBSetColor | `int` group, `Color` color | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given `System.Drawing.Color`. Also sets the brightness or switches to white light. |
+| RGBSetColor | `int` group, `Color` color | Switches one (1-4) or all (0) groups of RGBW light bulbs to a given `System.Drawing.Color`. Also sets the brightness or switches to white light. Explained [[here|MiControl#changing-the-color-of-rgb-group-3]] |
 
 ## Usage
 
