@@ -34,15 +34,22 @@ Programmatic execution of multiple commands has an interval of  50ms to prevent 
     controller.RGBSwitchOn(1);
     controller.RGBSwitchOn(2);
 
-Alternatively, by setting the `ManualDelay` property of the `MiController` class, the 50ms delay is prevented and you can implement your own way of keeping some time between commands.
+Alternatively, by setting the `AutoDelay` property of the `MiController` class to `false`, the 50ms delay is prevented and you can implement your own way of keeping some time between commands.
 
     // Switch off the 50ms delay (switch to manual mode)
-    controller.ManualDelay = true;
+    controller.AutoDelay = false;
     
     // Turn on group 1 and 2 on
     controller.RGBSwitchOn(1);
     Thread.Sleep(100);
     controller.RGBSwitchOn(2);
+
+### Switch RGB group 4 on and set brightness
+
+Switching on a group (or all groups) of lights and setting the desired brightness can be done in one command.
+
+    // Switch on group 4 and set brightness to 50%
+    controller.RGBSwitchOn(4, 50);
 
 ### Set the hue of RGB group 2
 
@@ -65,7 +72,7 @@ or
 
 ### Set the brightness for all RGB lights
 
-The brightness of the bulbs can be set by providing a percentage (value between 0 and 100) for a specified group. The percentage is translated to one of nineteen steps. Sadly the brightness is not fluent.
+The brightness of the bulbs can be set by providing a percentage (value between 0 and 100) for a specified group. The percentage is translated to one of twenty-five steps.
 
     // Set brightness for all lights (group 0) to 50%
     controller.RGBSetBrightness(0, 50);
