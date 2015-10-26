@@ -13,6 +13,7 @@ The `MiController` is the main class of the MiControl library and allows you to 
 
 | Method | Parameter(s) | Description |
 |--------|--------------|-------------|
+| `static` Discover | | Discovers MiLight WiFi controllers on the local network. Returns a `List<MiController>`. |
 | RGBSwitchOn | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'on'. |
 | RGBSwitchOff | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs 'off'. |
 | RGBSwitchWhite | `int` group | Switches one (1-4) or all (0) groups of RGBW light bulbs to white. |
@@ -25,6 +26,10 @@ The `MiController` is the main class of the MiControl library and allows you to 
 Construct a new instance of the `MiController` class by passing it the IP address of the MiLight WiFi controller to communicate with.
 
     var controller = new MiController("192.168.0.123");
+
+Or find the MiLight WiFi controllers on your local network with:
+
+    var controllers = MiController.Discover();
 
 Commands can then be sent as such:
 
