@@ -11,6 +11,12 @@ Making a connection to a MiLigt controller is fairly easy by creating a new inst
      // the controller connected to 192.168.0.123
      MiController controller = new MiController("192.168.0.123");
 
+If you're not sure on which IP address your MiLight WiFi controller(s) are located, there is a static method available for finding controllers on the local network.
+
+    // Discover controllers on the local network
+    // Returns a List<MiController> with MiController instances
+    var controllers = MiController.Discover();
+
 ## Sending commands to MiLight light bulbs
 
 After creating an instance of the `MiController` class, sending commands is simple and intuitive by calling the controller class and the desired method of switching/changing. Documentation in the code should give you ample information about usage of methods.
