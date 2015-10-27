@@ -7,15 +7,19 @@ The MiControl library can be used by referencing the compiled _dll_ file or impo
 ## Connecting to a MiLight controller
 Making a connection to a MiLigt controller is fairly easy by creating a new instance of the MiController class and supplying it with the IP-address of the MiLight WiFi controller.
 
-     // Create an instance of the MiController class for
-     // the controller connected to 192.168.0.123
-     MiController controller = new MiController("192.168.0.123");
+```csharp
+// Create an instance of the MiController class for
+// the controller connected to 192.168.0.123
+MiController controller = new MiController("192.168.0.123");
+```
 
 If you're not sure on which IP address your MiLight WiFi controller(s) are located, there is a static method available for finding controllers on the local network.
 
-    // Discover controllers on the local network
-    // Returns a List<MiController> with MiController instances
-    var controllers = MiController.Discover();
+```csharp
+// Discover controllers on the local network
+// Returns a List<MiController> with MiController instances
+var controllers = MiController.Discover();
+```
 
 ## Sending commands to MiLight light bulbs
 
@@ -29,57 +33,73 @@ There are different methods for RGBW, White MiLight light bulbs and older genera
 
 Sending a command is simple by calling the controller class and the desired method.
 
-    // Turn on all RGBW lights (group 0)
-    controller.RGBWSwitchOn(0);
+```csharp
+// Turn on all RGBW lights (group 0)
+controller.RGBWSwitchOn(0);
+```
 
 ### Switching RGBW group 1 and White group 2 'on'
 
 Execution of multiple commands has an interval of  50ms to prevent commands being dropped by the controller. This `Thread.Sleep(50)` statement is handled in the `MiController` class. When sending lots of commands, a `BackgroundWorker` or other form of multithreading/tasking is advised to prevent the main thread from halting and becoming unresponsive.
 
-    // Turn 'on' RGBW group 1 and 2
-    controller.RGBWSwitchOn(1);
-    controller.WhiteSwitchOn(2);
+```csharp
+// Turn 'on' RGBW group 1 and 2
+controller.RGBWSwitchOn(1);
+controller.WhiteSwitchOn(2);
+```
 
 Alternatively, by setting the `AutoDelay` property of the `MiController` class to `false`, the 50ms delay is prevented and you can implement your own way of keeping some time between commands.
 
-    // Switch off the 50ms delay (switch to manual mode)
-    controller.AutoDelay = false;
+```csharp
+// Switch off the 50ms delay (switch to manual mode)
+controller.AutoDelay = false;
     
-    // Turn RGBW group 1 and White group 2 'on'
-    controller.RGBWSwitchOn(1);
-    Thread.Sleep(100);
-    controller.WhiteSwitchOn(2);
+// Turn RGBW group 1 and White group 2 'on'
+controller.RGBWSwitchOn(1);
+Thread.Sleep(100);
+controller.WhiteSwitchOn(2);
+```
 
 ### Switch White group 4 on and turn down brightness
 
 Switching on a group (or all groups) of white lights and turning down the brightness.
 
-    // Switch on group 4 and set brightness one step down
-    controller.WhiteSwitchOn(4);
-    controller.WhiteBrightnessDown(4);
+```csharp
+// Switch on group 4 and set brightness one step down
+controller.WhiteSwitchOn(4);
+controller.WhiteBrightnessDown(4);
+```
 
 ### Set the hue of RGB group 2
 
 The color of a MiLight RGB bulb or LED strip can be set by giving a hue (0 - 360 degrees) for a specific group.
 
-    // Set the color of group 2 to green
-    controller.RGBSetHue(2, 120.0);
+```csharp
+// Set the color of group 2 to green
+controller.RGBSetHue(2, 120.0);
+```
 
 ### Changing the color of RGBW group 3
 
 Setting the color of a MiLight RGBW light bulb can be done by passing the group and a `System.Drawing.Color` to set it to. This method will also change the bulb(s) to white light if the color is very dull (saturation below 15%) or very dark (brightness/value below 15%). It also adjust the brightness of the light to match the given color's intensity.
 
-    // Set the color for group 3 to mint cream, very bright color
-    // with low saturation, will produce white light.
-    controller.RGBWSetColor(3, Color.MintCream);
+```csharp
+// Set the color for group 3 to mint cream, very bright color
+// with low saturation, will produce white light.
+controller.RGBWSetColor(3, Color.MintCream);
+```
 
 or
 
-    controller.RGBWSetColor(3, Color.FromArgb(245, 255, 250));
+```csharp
+controller.RGBWSetColor(3, Color.FromArgb(245, 255, 250));
+```
 
 ### Set the brightness for all RGB lights
 
 The brightness of the bulbs can be set by providing a percentage (value between 0 and 100) for a specified group. The percentage is translated to one of twenty-five steps.
 
-    // Set brightness for all lights (group 0) to 50%
-    controller.RGBSetBrightness(0, 50);
+```csharp
+// Set brightness for all lights (group 0) to 50%
+controller.RGBSetBrightness(0, 50);
+```
