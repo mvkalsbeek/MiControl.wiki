@@ -95,11 +95,11 @@ or
 controller.RGBWSetColor(3, Color.FromArgb(245, 255, 250));
 ```
 
-### Set the brightness for all RGB lights
+### Set the brightness for all RGBW lights
 
 The brightness of the bulbs can be set by providing a percentage (value between 0 and 100) for a specified group. The percentage is translated to one of twenty-five steps.
 
 ```csharp
 // Set brightness for all lights (group 0) to 50%
-controller.RGBSetBrightness(0, 50);
+controller.RGBWSetBrightness(0, 50);
 ```
