@@ -70,13 +70,13 @@ controller.WhiteSwitchOn(4);
 controller.WhiteBrightnessDown(4);
 ```
 
-### Set the hue of RGB group 2
+### Set the hue of RGB lights
 
-The color of a MiLight RGB bulb or LED strip can be set by giving a hue (0 - 360 degrees) for a specific group.
+The color of a MiLight RGB bulb (old single channel model) or LED strip (possibly) can be set by giving a hue (0 - 360 degrees) for a specific group.
 
 ```csharp
-// Set the color of group 2 to green
-controller.RGBSetHue(2, 120.0);
+// Set the color of RGB light(s)/strip(s) to green
+controller.RGBSetHue(120.0);
 ```
 
 ### Changing the color of RGBW group 3
