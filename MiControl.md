@@ -38,6 +38,15 @@ There are different methods for RGBW, White MiLight light bulbs and older genera
 
 Some examples for using the controller:
 
+### Switch 'on' all connected light bulbs
+
+The `Controller` class has a few methods for controlling all connected lights (RGBW, White and RGB).
+
+```csharp
+// Turn on all connected lights
+controller.AllOn();
+```
+
 ### Switching all RGBW lights linked to this controller 'on'
 
 Sending a command is simple by calling the controller class and the desired method.
@@ -52,7 +61,7 @@ controller.RGBW.SwitchOn();
 Execution of multiple commands has an interval of  50ms to prevent commands being dropped by the controller. This `Thread.Sleep(50)` statement is handled in the `Controller` class. When sending lots of commands, a `BackgroundWorker` or other form of multithreading/tasking is advised to prevent the main thread from halting and becoming unresponsive.
 
 ```csharp
-// Turn 'on' RGBW group 1 and 2
+// Turn 'on' RGBW group 1 and White group 2
 controller.RGBW.SwitchOn(1);
 controller.White.SwitchOn(2);
 ```
