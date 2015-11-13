@@ -49,7 +49,7 @@ controller.AllOn();
 
 ### Switching all RGBW lights linked to this controller 'on'
 
-Sending a command is simple by calling the controller class and the desired method.
+Sending a command is simple by calling your instance of the `Controller` class and the desired method. Methods for different types of light bulbs are put in subclasses called `RGBW`, `White` and `RGB`.
 
 ```csharp
 // Turn on all RGBW lights
@@ -87,7 +87,7 @@ controller.Delay = 250;
 
 ### Switch White group 4 on and turn down brightness
 
-Switching on a group (or all groups) of white lights and turning down the brightness.
+Switching on a group of white lights and turning down the brightness. The brightness for white light sadly can not be set directly and is done in 'steps'.
 
 ```csharp
 // Switch on group 4 and set brightness one step down
