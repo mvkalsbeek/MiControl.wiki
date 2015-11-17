@@ -103,21 +103,29 @@ The color of a MiLight RGB bulb (old single channel model) or LED strip (possibl
 // Set the color of RGB light(s)/strip(s) to green
 controller.RGB.SetHue(120.0);
 ```
+### Changing the color of all RGBW lights
 
-### Changing the color of RGBW group 3
+Changing the color of all RGBW lights can be done with the `SetColor` method. This method will only use the hue of the color, and will therefore not be a very true representation of the selected color. It is therefore similar to the `SetHue` method.
+
+```csharp
+// Set the color (hue) of all RGBW lights
+controller.RGBW.SetColor(0, Color.Red);
+```
+
+### Setting a true color for RGBW group 3
 
 Setting the color of a MiLight RGBW light bulb can be done by passing the group and a `System.Drawing.Color` to set it to. This method will also change the bulb(s) to white light if the color is very dull (saturation below 15%) or very dark (brightness/value below 15%). It also adjust the brightness of the light to match the given color's intensity.
 
 ```csharp
 // Set the color for group 3 to mint cream. Very bright color
 // with low saturation. Will produce white light.
-controller.RGBW.SetColor(3, Color.MintCream);
+controller.RGBW.SetTrueColor(3, Color.MintCream);
 ```
 
 or
 
 ```csharp
-controller.RGBWSetColor(3, Color.FromArgb(245, 255, 250));
+controller.RGBWSetTrueColor(3, Color.FromArgb(245, 255, 250));
 ```
 
 ### Set the brightness for all RGBW lights
