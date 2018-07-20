@@ -5,7 +5,7 @@ The MiControl library is a C# written class library for writing your own program
 The MiControl library can be used by referencing the compiled _dll_ file or importing the project from the _MiControl_ folder and then adding `using MiControl;` to the top of the file in which you wish to use the library.
 
 ## Connecting to a MiLight controller
-Making a connection to a MiLigt controller is fairly easy by creating a new instance of the `Controller` class and supplying it with the IP-address of the MiLight WiFi controller.
+Making a connection to a MiLight controller is fairly easy by creating a new instance of the `Controller` class and supplying it with the IP-address of the MiLight WiFi controller.
 
 ```csharp
 // Create an instance of the Controller class for
